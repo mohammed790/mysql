@@ -1,0 +1,116 @@
+<mxfile host="app.diagrams.net" modified="2026-12-14T21:00:00.000Z" agent="Assignment4" version="24.0.0">
+  <diagram id="musicana-erd" name="Musicana Records ERD">
+    <mxGraphModel dx="1320" dy="880" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1320" pageHeight="880" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Entities -->
+        <mxCell id="e-musician" value="Musician" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1d4ed8;strokeColor=#1e3a8a;fontColor=#ffffff;fontStyle=1;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="265" y="220" width="150" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-instrument" value="Instrument" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1d4ed8;strokeColor=#1e3a8a;fontColor=#ffffff;fontStyle=1;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="945" y="220" width="150" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-album" value="Album" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1d4ed8;strokeColor=#1e3a8a;fontColor=#ffffff;fontStyle=1;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="265" y="580" width="150" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-song" value="Song" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1d4ed8;strokeColor=#1e3a8a;fontColor=#ffffff;fontStyle=1;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="945" y="580" width="150" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Relationships -->
+        <mxCell id="r-plays" value="Plays" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;fontColor=#92400e;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="615" y="210" width="130" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="r-produces" value="Produces" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;fontColor=#92400e;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="275" y="390" width="130" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="r-contains" value="Contains" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;fontColor=#92400e;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="615" y="570" width="130" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="r-performs" value="Performs" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;fontColor=#92400e;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="615" y="390" width="130" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Musician Attributes -->
+        <mxCell id="a-mid" value="&lt;u&gt;Musician_ID&lt;/u&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#2563eb;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="145" y="100" width="130" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a-mname" value="Name" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;" vertex="1" parent="1">
+          <mxGeometry x="305" y="85" width="110" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="a-mphone" value="Phone" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;" vertex="1" parent="1">
+          <mxGeometry x="90" y="216" width="110" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="a-maddr" value="Address" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#16a34a;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="92" y="322" width="116" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a-mstreet" value="Street" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#16a34a;" vertex="1" parent="1">
+          <mxGeometry x="30" y="425" width="96" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="a-mcity" value="City" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#16a34a;" vertex="1" parent="1">
+          <mxGeometry x="150" y="425" width="90" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- Instrument Attributes -->
+        <mxCell id="a-iname" value="&lt;u&gt;Name&lt;/u&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#2563eb;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="942" y="96" width="116" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a-ikey" value="Musical_Key" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;" vertex="1" parent="1">
+          <mxGeometry x="1125" y="182" width="136" height="46" as="geometry"/>
+        </mxCell>
+
+        <!-- Album Attributes -->
+        <mxCell id="a-aid" value="&lt;u&gt;Album_ID&lt;/u&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#2563eb;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="95" y="642" width="120" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a-atitle" value="Title (Unique)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#2563eb;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="190" y="722" width="130" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a-adate" value="Copyright_Date" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;" vertex="1" parent="1">
+          <mxGeometry x="375" y="722" width="150" height="46" as="geometry"/>
+        </mxCell>
+
+        <!-- Song Attributes -->
+        <mxCell id="a-stitle" value="&lt;u&gt;Title&lt;/u&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#2563eb;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="952" y="722" width="116" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a-sauthor" value="Author" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;" vertex="1" parent="1">
+          <mxGeometry x="1137" y="652" width="116" height="46" as="geometry"/>
+        </mxCell>
+
+        <!-- Attribute Edges -->
+        <mxCell id="ed1" edge="1" parent="1" source="a-mid" target="e-musician" style="endArrow=none;html=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ed2" edge="1" parent="1" source="a-mname" target="e-musician" style="endArrow=none;html=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ed3" edge="1" parent="1" source="a-mphone" target="e-musician" style="endArrow=none;html=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ed4" edge="1" parent="1" source="a-maddr" target="e-musician" style="endArrow=none;html=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ed5" edge="1" parent="1" source="a-mstreet" target="a-maddr" style="endArrow=none;html=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ed6" edge="1" parent="1" source="a-mcity" target="a-maddr" style="endArrow=none;html=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="ed7" edge="1" parent="1" source="a-iname" target="e-instrument" style="endArrow=none;html=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ed8" edge="1" parent="1" source="a-ikey" target="e-instrument" style="endArrow=none;html=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="ed9" edge="1" parent="1" source="a-aid" target="e-album" style="endArrow=none;html=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ed10" edge="1" parent="1" source="a-atitle" target="e-album" style="endArrow=none;html=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ed11" edge="1" parent="1" source="a-adate" target="e-album" style="endArrow=none;html=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="ed12" edge="1" parent="1" source="a-stitle" target="e-song" style="endArrow=none;html=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ed13" edge="1" parent="1" source="a-sauthor" target="e-song" style="endArrow=none;html=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- Relationship Edges -->
+        <mxCell id="rel1" value="M" edge="1" parent="1" source="e-musician" target="r-plays" style="endArrow=none;html=1;strokeWidth=2;fontStyle=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="rel2" value="N" edge="1" parent="1" source="r-plays" target="e-instrument" style="endArrow=none;html=1;strokeWidth=2;fontStyle=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="rel3" value="1" edge="1" parent="1" source="e-musician" target="r-produces" style="endArrow=none;html=1;strokeWidth=2;fontStyle=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="rel4" value="N (Total)" edge="1" parent="1" source="r-produces" target="e-album" style="endArrow=none;html=1;strokeWidth=3;fontStyle=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="rel5" value="1 (Total)" edge="1" parent="1" source="e-album" target="r-contains" style="endArrow=none;html=1;strokeWidth=3;fontStyle=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="rel6" value="N" edge="1" parent="1" source="r-contains" target="e-song" style="endArrow=none;html=1;strokeWidth=2;fontStyle=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="rel7" value="M" edge="1" parent="1" source="e-musician" target="r-performs" style="endArrow=none;html=1;strokeWidth=2;fontStyle=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="rel8" value="N (Total)" edge="1" parent="1" source="r-performs" target="e-song" style="endArrow=none;html=1;strokeWidth=3;fontStyle=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

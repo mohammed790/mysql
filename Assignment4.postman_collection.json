@@ -1,0 +1,279 @@
+{
+  "info": {
+    "name": "Assignment 4 - Retail Store API (Node.js + Express + MySQL)",
+    "description": "Complete Postman collection for Assignment 4 Part 3 (Questions 1 to 16).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "adminKey", "value": "super-secret-admin-key" }
+  ],
+  "item": [
+    {
+      "name": "Q1 - Initialize Database & Tables",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/init-db"
+      }
+    },
+    {
+      "name": "Q2 - Products CRUD",
+      "item": [
+        {
+          "name": "Create Product",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProductName\": \"Cheese\",\n  \"Price\": 35.00,\n  \"StockQuantity\": 25,\n  \"SupplierID\": 1\n}"
+            },
+            "url": "{{baseUrl}}/products"
+          }
+        },
+        {
+          "name": "Get All Products",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/products"
+          }
+        },
+        {
+          "name": "Get Product By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/products/1"
+          }
+        },
+        {
+          "name": "Update Product",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Price\": 18.50,\n  \"StockQuantity\": 60\n}"
+            },
+            "url": "{{baseUrl}}/products/1"
+          }
+        },
+        {
+          "name": "Delete Product",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/products/4"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Q3 - Suppliers CRUD",
+      "item": [
+        {
+          "name": "Create Supplier",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"SupplierName\": \"Delta Farms\",\n  \"ContactNumber\": \"01099887766\"\n}"
+            },
+            "url": "{{baseUrl}}/suppliers"
+          }
+        },
+        {
+          "name": "Get All Suppliers",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/suppliers"
+          }
+        },
+        {
+          "name": "Update Supplier",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ContactNumber\": \"01011223344\"\n}"
+            },
+            "url": "{{baseUrl}}/suppliers/1"
+          }
+        },
+        {
+          "name": "Delete Supplier",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/suppliers/2"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Q4 - Sales Management",
+      "item": [
+        {
+          "name": "Record Sale",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProductID\": 1,\n  \"QuantitySold\": 3,\n  \"SaleDate\": \"2025-05-21\"\n}"
+            },
+            "url": "{{baseUrl}}/sales"
+          }
+        },
+        {
+          "name": "Get All Sales",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/sales"
+          }
+        },
+        {
+          "name": "Get Sales By Product ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/sales/product/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Q5 - Schema Modifications",
+      "item": [
+        {
+          "name": "Add Category Column to Products",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/schema/products/add-category"
+          }
+        },
+        {
+          "name": "Remove Category Column from Products",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/schema/products/remove-category"
+          }
+        },
+        {
+          "name": "Change Suppliers.ContactNumber to VARCHAR(15)",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/schema/suppliers/contact-number"
+          }
+        },
+        {
+          "name": "Add NOT NULL Constraint to Products.ProductName",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/schema/products/product-name-not-null"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Q6 - Seed Initial Data (FreshFoods, Milk/Bread/Eggs, Milk Sale)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/seed"
+      }
+    },
+    {
+      "name": "Q7 - Update Price of Bread to 25.00",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"price\": 25.00\n}"
+        },
+        "url": "{{baseUrl}}/products/bread/price"
+      }
+    },
+    {
+      "name": "Q8 - Delete Product Eggs",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/products/eggs"
+      }
+    },
+    {
+      "name": "Q9-Q13 - Reporting Endpoints",
+      "item": [
+        {
+          "name": "Q9 - Total Quantity Sold Per Product",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/reports/total-quantity-sold"
+          }
+        },
+        {
+          "name": "Q10 - Product With Highest Stock Quantity",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/reports/highest-stock"
+          }
+        },
+        {
+          "name": "Q11 - Suppliers Starting With F",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/reports/suppliers-starting-with-f"
+          }
+        },
+        {
+          "name": "Q12 - Unsold Products",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/reports/unsold-products"
+          }
+        },
+        {
+          "name": "Q13 - All Sales Details (JOIN)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/reports/sales-details"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Q14-Q16 - Admin User & Permissions",
+      "item": [
+        {
+          "name": "Q14 - Create store_manager & Grant SELECT, INSERT, UPDATE",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "x-admin-key", "value": "{{adminKey}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"StoreManager@123\"\n}"
+            },
+            "url": "{{baseUrl}}/admin/users/store-manager"
+          }
+        },
+        {
+          "name": "Q15 - Revoke UPDATE from store_manager",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "x-admin-key", "value": "{{adminKey}}" }],
+            "url": "{{baseUrl}}/admin/users/store-manager/revoke-update"
+          }
+        },
+        {
+          "name": "Q16 - Grant DELETE on Sales Only to store_manager",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "x-admin-key", "value": "{{adminKey}}" }],
+            "url": "{{baseUrl}}/admin/users/store-manager/grant-delete-sales"
+          }
+        }
+      ]
+    }
+  ]
+}

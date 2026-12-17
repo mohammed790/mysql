@@ -1,0 +1,15 @@
+{
+  "name": "assignment-4",
+  "version": "1.0.0",
+  "description": "Assignment 4 - Musicana ERD, User-Product Schema Mapping, Retail Store Express & MySQL REST API, and LeetCode SQL Bonus",
+  "main": "Part 3 - Node.js and MySQL/server.js",
+  "scripts": {
+    "start": "node \"Part 3 - Node.js and MySQL/server.js\"",
+    "seed": "node \"Part 3 - Node.js and MySQL/Q6_seedData.js\""
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "mysql2": "^3.14.0"
+  }
+}

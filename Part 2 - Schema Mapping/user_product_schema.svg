@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 660" width="1160" height="660" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="fkArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#dc2626"/>
+    </marker>
+    <filter id="cardShadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1160" height="660" fill="#f8fafc"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="1160" height="68" fill="#1e293b"/>
+  <text x="580" y="32" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="700">Part 2: Relational Schema Mapping — User &amp; Product ERD</text>
+  <text x="580" y="54" text-anchor="middle" fill="#cbd5e1" font-size="13">Composite Attribute Decomposition | Multivalued Attribute Table | 1:N Foreign Key Mapping</text>
+
+  <!-- ================= TABLE 1: User ================= -->
+  <g filter="url(#cardShadow)">
+    <text x="120" y="128" fill="#0f172a" font-size="18" font-weight="700">User</text>
+    <text x="172" y="128" fill="#64748b" font-size="12.5">(Strong Entity — Composite userName mapped to firstName, lastName)</text>
+
+    <!-- Table cells: 6 columns x 150px = 900px (x: 120..1020, y: 140..202) -->
+    <!-- Col 1: id (PK) -->
+    <rect x="120" y="140" width="140" height="62" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2"/>
+    <text x="190" y="168" text-anchor="middle" fill="#1e3a8a" font-size="15" font-weight="700" text-decoration="underline">id</text>
+    <text x="190" y="189" text-anchor="middle" fill="#2563eb" font-size="11.5" font-weight="600">PK</text>
+
+    <!-- Col 2: firstName -->
+    <rect x="260" y="140" width="150" height="62" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+    <text x="335" y="168" text-anchor="middle" fill="#0f172a" font-size="14.5" font-weight="600">firstName</text>
+    <text x="335" y="189" text-anchor="middle" fill="#64748b" font-size="11">from userName</text>
+
+    <!-- Col 3: lastName -->
+    <rect x="410" y="140" width="150" height="62" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+    <text x="485" y="168" text-anchor="middle" fill="#0f172a" font-size="14.5" font-weight="600">lastName</text>
+    <text x="485" y="189" text-anchor="middle" fill="#64748b" font-size="11">from userName</text>
+
+    <!-- Col 4: email (UNIQUE) -->
+    <rect x="560" y="140" width="160" height="62" fill="#f0fdf4" stroke="#334155" stroke-width="1.8"/>
+    <text x="640" y="168" text-anchor="middle" fill="#166534" font-size="14.5" font-weight="700">email</text>
+    <text x="640" y="189" text-anchor="middle" fill="#16a34a" font-size="11" font-weight="600">UNIQUE, NOT NULL</text>
+
+    <!-- Col 5: password -->
+    <rect x="720" y="140" width="150" height="62" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+    <text x="795" y="168" text-anchor="middle" fill="#0f172a" font-size="14.5" font-weight="600">password</text>
+    <text x="795" y="189" text-anchor="middle" fill="#64748b" font-size="11">VARCHAR</text>
+
+    <!-- Col 6: role -->
+    <rect x="870" y="140" width="150" height="62" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+    <text x="945" y="168" text-anchor="middle" fill="#0f172a" font-size="14.5" font-weight="600">role</text>
+    <text x="945" y="189" text-anchor="middle" fill="#64748b" font-size="11">VARCHAR</text>
+  </g>
+
+  <!-- ================= TABLE 2: User_Phone ================= -->
+  <g filter="url(#cardShadow)">
+    <text x="120" y="308" fill="#0f172a" font-size="18" font-weight="700">User_Phone</text>
+    <text x="235" y="308" fill="#64748b" font-size="12.5">(Multivalued Attribute phone — Composite PK: userId + phone)</text>
+
+    <!-- Col 1: userId (PK, FK) -->
+    <rect x="120" y="320" width="175" height="62" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+    <text x="207" y="348" text-anchor="middle" fill="#991b1b" font-size="15" font-weight="700" text-decoration="underline">userId</text>
+    <text x="207" y="369" text-anchor="middle" fill="#dc2626" font-size="11.5" font-weight="600">PK, FK → User(id)</text>
+
+    <!-- Col 2: phone (PK) -->
+    <rect x="295" y="320" width="175" height="62" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2"/>
+    <text x="382" y="348" text-anchor="middle" fill="#1e3a8a" font-size="15" font-weight="700" text-decoration="underline">phone</text>
+    <text x="382" y="369" text-anchor="middle" fill="#2563eb" font-size="11.5" font-weight="600">PK</text>
+  </g>
+
+  <!-- ================= TABLE 3: Product ================= -->
+  <g filter="url(#cardShadow)">
+    <text x="120" y="478" fill="#0f172a" font-size="18" font-weight="700">Product</text>
+    <text x="200" y="478" fill="#64748b" font-size="12.5">(Strong Entity — N-side of 1:N "Own" relationship holds FK userId)</text>
+
+    <!-- Col 1: id (PK) -->
+    <rect x="120" y="490" width="140" height="62" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2"/>
+    <text x="190" y="518" text-anchor="middle" fill="#1e3a8a" font-size="15" font-weight="700" text-decoration="underline">id</text>
+    <text x="190" y="539" text-anchor="middle" fill="#2563eb" font-size="11.5" font-weight="600">PK</text>
+
+    <!-- Col 2: name -->
+    <rect x="260" y="490" width="150" height="62" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+    <text x="335" y="518" text-anchor="middle" fill="#0f172a" font-size="14.5" font-weight="600">name</text>
+    <text x="335" y="539" text-anchor="middle" fill="#64748b" font-size="11">VARCHAR</text>
+
+    <!-- Col 3: price -->
+    <rect x="410" y="490" width="145" height="62" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+    <text x="482" y="518" text-anchor="middle" fill="#0f172a" font-size="14.5" font-weight="600">price</text>
+    <text x="482" y="539" text-anchor="middle" fill="#64748b" font-size="11">DECIMAL</text>
+
+    <!-- Col 4: stock -->
+    <rect x="555" y="490" width="145" height="62" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+    <text x="627" y="518" text-anchor="middle" fill="#0f172a" font-size="14.5" font-weight="600">stock</text>
+    <text x="627" y="539" text-anchor="middle" fill="#64748b" font-size="11">INT</text>
+
+    <!-- Col 5: isDeleted -->
+    <rect x="700" y="490" width="150" height="62" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+    <text x="775" y="518" text-anchor="middle" fill="#0f172a" font-size="14.5" font-weight="600">isDeleted</text>
+    <text x="775" y="539" text-anchor="middle" fill="#64748b" font-size="11">BOOLEAN</text>
+
+    <!-- Col 6: userId (FK) -->
+    <rect x="850" y="490" width="170" height="62" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+    <text x="935" y="518" text-anchor="middle" fill="#991b1b" font-size="15" font-weight="700">userId</text>
+    <text x="935" y="539" text-anchor="middle" fill="#dc2626" font-size="11.5" font-weight="600">FK → User(id)</text>
+  </g>
+
+  <!-- ================= FOREIGN KEY ARROWS ================= -->
+
+  <!-- FK Arrow 1: User_Phone.userId -> User.id -->
+  <path d="M 120 351 L 68 351 L 68 171 L 116 171" fill="none" stroke="#dc2626" stroke-width="2.4" marker-end="url(#fkArrow)"/>
+  <rect x="18" y="246" width="94" height="22" rx="4" fill="#fee2e2" stroke="#fca5a5"/>
+  <text x="65" y="261" text-anchor="middle" fill="#991b1b" font-size="11" font-weight="700">FK (1 : N)</text>
+
+  <!-- FK Arrow 2: Product.userId -> User.id (routes cleanly via right & top) -->
+  <path d="M 1020 521 L 1086 521 L 1086 96 L 190 96 L 190 136" fill="none" stroke="#dc2626" stroke-width="2.4" marker-end="url(#fkArrow)"/>
+  <rect x="1034" y="330" width="104" height="22" rx="4" fill="#fee2e2" stroke="#fca5a5"/>
+  <text x="1086" y="345" text-anchor="middle" fill="#991b1b" font-size="11" font-weight="700">Own FK (1 : N)</text>
+
+  <!-- ================= LEGEND ================= -->
+  <rect x="40" y="586" width="1080" height="50" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="64" y="616" fill="#0f172a" font-size="13" font-weight="700">Legend:</text>
+
+  <rect x="132" y="600" width="24" height="20" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.8"/>
+  <text x="164" y="615" fill="#334155" font-size="12.5">Primary Key (Underlined)</text>
+
+  <rect x="348" y="600" width="24" height="20" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="380" y="615" fill="#334155" font-size="12.5">Unique Candidate Key (email)</text>
+
+  <rect x="592" y="600" width="24" height="20" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.8"/>
+  <text x="624" y="615" fill="#334155" font-size="12.5">Foreign Key (References User.id)</text>
+
+  <line x1="852" y1="610" x2="900" y2="610" stroke="#dc2626" stroke-width="2.4" marker-end="url(#fkArrow)"/>
+  <text x="910" y="615" fill="#334155" font-size="12.5">Referential Integrity Link</text>
+</svg>

@@ -1,0 +1,75 @@
+<mxfile host="app.diagrams.net" modified="2026-12-14T21:05:00.000Z" agent="Assignment4" version="24.0.0">
+  <diagram id="user-product-schema" name="User-Product Schema Mapping">
+    <mxGraphModel dx="1160" dy="660" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1160" pageHeight="660" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- User Table -->
+        <mxCell id="t-user-title" value="User" style="text;html=1;fontStyle=1;fontSize=16;align=left;" vertex="1" parent="1">
+          <mxGeometry x="120" y="90" width="120" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="u-id" value="&lt;u&gt;id&lt;/u&gt; (PK)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1e3a8a;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="120" y="120" width="130" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="u-fname" value="firstName" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="250" y="120" width="130" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="u-lname" value="lastName" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="380" y="120" width="130" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="u-email" value="email (UNIQUE)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#16a34a;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="510" y="120" width="150" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="u-pass" value="password" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="660" y="120" width="130" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="u-role" value="role" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="790" y="120" width="130" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- User_Phone Table -->
+        <mxCell id="t-phone-title" value="User_Phone" style="text;html=1;fontStyle=1;fontSize=16;align=left;" vertex="1" parent="1">
+          <mxGeometry x="120" y="240" width="150" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="up-uid" value="&lt;u&gt;userId&lt;/u&gt; (PK, FK)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fef2f2;strokeColor=#b91c1c;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="120" y="270" width="160" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="up-phone" value="&lt;u&gt;phone&lt;/u&gt; (PK)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1e3a8a;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="280" y="270" width="160" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- Product Table -->
+        <mxCell id="t-prod-title" value="Product" style="text;html=1;fontStyle=1;fontSize=16;align=left;" vertex="1" parent="1">
+          <mxGeometry x="120" y="390" width="150" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="p-id" value="&lt;u&gt;id&lt;/u&gt; (PK)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1e3a8a;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="120" y="420" width="130" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="p-name" value="name" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="250" y="420" width="130" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="p-price" value="price" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="380" y="420" width="130" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="p-stock" value="stock" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="510" y="420" width="130" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="p-del" value="isDeleted" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="640" y="420" width="130" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="p-uid" value="userId (FK)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fef2f2;strokeColor=#b91c1c;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="770" y="420" width="150" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- Foreign Key Arrows -->
+        <mxCell id="fk1" edge="1" parent="1" source="up-uid" target="u-id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#dc2626;strokeWidth=2;endArrow=classic;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="fk2" edge="1" parent="1" source="p-uid" target="u-id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#dc2626;strokeWidth=2;endArrow=classic;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
